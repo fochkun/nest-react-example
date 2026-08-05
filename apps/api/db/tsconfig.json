@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strictPropertyInitialization": false,
+    "module": "commonjs",
+    "target": "es2021",
+    "types": ["node"]
+  },
+  "include": ["**/*.ts"]
+}

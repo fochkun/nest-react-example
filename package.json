@@ -4,7 +4,11 @@
   "license": "MIT",
   "scripts": {
     "start:nest": "npx nx serve api",
-    "start:front": "npx nx serve frontend"
+    "start:front": "npx nx serve frontend",
+    "migration:create": "npx typeorm-ts-node-commonjs migration:create",
+    "migration:generate": "set TS_NODE_PROJECT=apps/api/db/tsconfig.json && npx typeorm-ts-node-commonjs migration:generate -d apps/api/db/data-source.ts apps/api/db/migrations/Migration",
+    "migration:run": "set \"TS_NODE_PROJECT=apps/api/db/tsconfig.json\" && npx typeorm-ts-node-commonjs migration:run -d apps/api/db/data-source.ts",
+    "migration:revert": "set TS_NODE_PROJECT=apps/api/db/tsconfig.json && npx typeorm-ts-node-commonjs migration:revert -d apps/api/db/data-source.ts"
   },
   "private": true,
   "devDependencies": {
@@ -39,6 +43,7 @@
     "jsonc-eslint-parser": "^2.1.0",
     "nx": "23.1.1",
     "prettier": "~3.6.2",
+    "ts-node": "^10.9.2",
     "tslib": "^2.3.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.58.0",
@@ -53,6 +58,7 @@
     "@nestjs/core": "^11.0.0",
     "@nestjs/platform-express": "^11.0.0",
     "@nestjs/typeorm": "^11.0.3",
+    "dotenv": "^17.4.2",
     "pg": "^8.22.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
